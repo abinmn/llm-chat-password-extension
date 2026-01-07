@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Locker",
+  "version": "1.0.0",
+  "description": "Password protect your AI conversations.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://*.openai.com/*",
+    "*://claude.ai/*",
+    "*://gemini.google.com/*",
+    "http://localhost/*",
+    "file:///*"
+  ],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "options_page": "src/options/options.html",
+  "action": {
+    "default_title": "Chat Locker Settings",
+    "default_popup": "src/options/options.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://*.openai.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "http://localhost/*",
+        "file:///*"
+      ],
+      "js": [
+        "src/lib/provider.js",
+        "src/lib/providers/chatgpt.js",
+        "src/content/content.js"
+      ],
+      "css": ["src/styles/overlay.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/styles/overlay.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

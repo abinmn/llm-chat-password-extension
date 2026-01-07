@@ -1,0 +1,75 @@
+.chat-locker-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: sans-serif;
+    backdrop-filter: blur(5px);
+}
+
+.chat-locker-modal {
+    background: #2d2d2d;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    max-width: 400px;
+    width: 100%;
+}
+
+.chat-locker-modal h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.chat-locker-modal input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background: #1a1a1a;
+    color: white;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.chat-locker-modal button {
+    padding: 10px 20px;
+    background: #10a37f; /* ChatGPT green-ish */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+}
+
+.chat-locker-modal button:hover {
+    background: #1a7f64;
+}
+
+.chat-locker-error {
+    color: #ff6b6b;
+    margin-top: 10px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* Sidebar Icon */
+.chat-locker-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: #888;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat Locker Options</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; width: 400px; }
+        .hidden { display: none; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="password"], input[type="number"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .error { color: red; margin-top: 5px; }
+        .success { color: green; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Chat Locker Settings</h1>
+
+    <!-- Auth Section (if password already set) -->
+    <div id="auth-section" class="hidden">
+        <p>Please enter your master password to access settings.</p>
+        <div class="form-group">
+            <input type="password" id="auth-password" placeholder="Master Password">
+        </div>
+        <button id="auth-btn">Unlock</button>
+        <p id="auth-msg" class="error"></p>
+    </div>
+
+    <!-- Settings Section -->
+    <div id="settings-section" class="hidden">
+        <div class="form-group">
+            <label>Set/Update Master Password</label>
+            <input type="password" id="new-password" placeholder="New Password">
+        </div>
+        <div class="form-group">
+            <input type="password" id="confirm-password" placeholder="Confirm Password">
+        </div>
+
+        <div class="form-group">
+            <label>Inactivity Timeout (minutes)</label>
+            <input type="number" id="inactivity-timeout" value="30" min="1">
+        </div>
+
+        <button id="save-btn">Save Settings</button>
+        <p id="save-msg"></p>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

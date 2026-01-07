@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT - Mock</title>
+    <style>
+        body { margin: 0; display: flex; height: 100vh; font-family: sans-serif; }
+        nav { width: 260px; background-color: #202123; color: white; padding: 10px; display: flex; flex-direction: column; }
+        main { flex: 1; background-color: #343541; color: white; padding: 20px; display: flex; flex-direction: column; }
+
+        .mock-sidebar-item {
+            display: block;
+            padding: 10px;
+            margin-bottom: 5px;
+            color: #ececf1;
+            text-decoration: none;
+            border-radius: 5px;
+            position: relative; /* For icon positioning */
+        }
+        .mock-sidebar-item:hover { background-color: #2A2B32; }
+
+        h1 { margin-top: 0; }
+        .chat-area { flex: 1; border: 1px dashed #555; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="margin-bottom: 20px; font-weight: bold;">New Chat</div>
+
+    <!-- Mimic ChatGPT Links -->
+    <a href="/c/chat-1-uuid" class="mock-sidebar-item">General Discussion</a>
+    <a href="/c/chat-2-uuid" class="mock-sidebar-item">Coding Help</a>
+    <a href="/c/chat-3-locked" class="mock-sidebar-item">Secret Project</a>
+
+    <!-- Mimic /chat/ URL pattern too -->
+    <a href="/chat/chat-4-uuid" class="mock-sidebar-item">Another Conversation</a>
+</nav>
+
+<main class="mock-main-content">
+    <h1>Chat Interface</h1>
+    <div class="chat-area">
+        <p>This is the secret content of the chat.</p>
+    </div>
+</main>
+
+<script>
+    // Simulate SPA navigation
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const href = link.getAttribute('href');
+            history.pushState(null, '', href);
+            console.log("Navigated to", href);
+            // In a real app, content would update here.
+            document.querySelector('.chat-area p').textContent = "Content for " + href;
+        });
+    });
+</script>
+
+</body>
+</html>
